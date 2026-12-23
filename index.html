@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Challenge</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<canvas id="fx"></canvas>
+<dialog id="how"><div id="howBody" aria-live="polite"></div><div class="dots"></div><button class="main" id="next"></button></dialog>
+<dialog id="toss"><h2></h2><div class="stage"><div id="coin"><span></span><span></span></div></div><p id="winner" role="status"></p><button class="main" data-t="confirm"></button></dialog>
+<main>
+  <section id="welcome">
+    <button id="help">؟</button>
+    <div class="orb"></div>
+    <h1>أهلاً وسهلاً</h1>
+    <button class="main" id="enter">ادخل</button>
+  </section>
+
+  <section id="settings" hidden>
+    <button class="back" data-to="welcome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <h2 data-t="lang"></h2>
+    <div class="row" id="langs" dir="rtl"></div>
+    <h2 data-t="mode"></h2>
+    <div class="row" id="modes" dir="rtl"></div>
+    <button class="main" id="start" data-t="start"></button>
+  </section>
+
+  <section id="names" hidden>
+    <button class="back" data-to="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <h2 data-t="names"></h2>
+    <input id="n0" maxlength="20">
+    <input id="n1" maxlength="20">
+    <p id="err" role="alert"></p>
+    <button class="main" id="ok" data-t="confirm"></button>
+  </section>
+
+  <section id="helpers" hidden>
+    <button class="back" data-to="names"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <h2 data-t="pick"></h2>
+    <div class="teams" id="boards"></div>
+    <button class="main" id="play" data-t="play" disabled></button>
+  </section>
+
+  <section id="cats" hidden>
+    <button class="back" data-to="helpers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <p id="turn" role="status"></p>
+    <div id="catList"></div>
+    <button class="main" id="go" data-t="confirm" disabled></button>
+  </section>
+</main>
+
+<dialog id="modal">
+  <section>
+    <h2 data-t="pick"></h2>
+    <div id="options"></div>
+    <button class="main" id="save" data-t="confirm"></button>
+  </section>
+</dialog>
+
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
